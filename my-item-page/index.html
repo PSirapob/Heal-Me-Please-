@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BYD Yangwang U8 — The SUV that floats</title>
+<meta name="description" content="The BYD Yangwang U8: four motors, 1,180 hp, and the ability to float for up to 30 minutes. Details, pros, cons, verdict and how to buy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0a0d14;
+  --deep:#0f1420;
+  --ink:#f5f5f7;
+  --muted:#9ba1b0;
+  --line:rgba(255,255,255,.12);
+  --periwinkle:#aab8ff;
+  --water-top:#22337f;
+  --serif:"Source Sans 3",Arial,sans-serif;
+  --sans:"Source Sans 3",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px;background:var(--night)}
+body{font-family:var(--sans);color:var(--ink);background:var(--night);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--periwinkle);outline-offset:3px;border-radius:4px}
+
+/* ---------- Navbar ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:52px;z-index:50;display:flex;align-items:center;justify-content:center;
+  background:rgba(10,13,20,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--line)}
+.nav-inner{width:100%;max-width:980px;padding:0 24px;display:flex;align-items:center;gap:32px}
+.brand{font-family:var(--serif);font-weight:700;font-size:20px;text-decoration:none;letter-spacing:.01em}
+.nav ul{list-style:none;display:flex;gap:28px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{font-size:13px;color:#c9cdd8;text-decoration:none;white-space:nowrap;transition:color .2s}
+.nav a.link:hover,.nav a.link.active{color:#fff}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;padding-top:96px;display:flex;flex-direction:column;align-items:center;overflow:hidden;
+  background:radial-gradient(ellipse 70% 55% at 50% 62%, #1d2a63 0%, rgba(13,18,40,.0) 70%), linear-gradient(#0a0d14 0%, #0a2a4a 100%)}
+.hero-copy{text-align:center;padding:0 24px;position:relative;z-index:6}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(56px,11vw,148px);line-height:1.12;padding-bottom:.04em;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#f2f2f5 10%,var(--periwinkle) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{margin-top:18px;font-size:clamp(17px,2.2vw,24px);color:#c3c8d6;font-weight:400}
+.cta{margin-top:28px;display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:980px;background:#f5f5f7;color:#0a0d14;font-size:15px;font-weight:500;text-decoration:none;transition:background .2s}
+.btn:hover{background:#fff}
+.textlink{font-size:15px;color:var(--periwinkle);text-decoration:none}
+.textlink:hover{text-decoration:underline}
+
+.stage{--cw:min(720px,78vw);--wl:62%;position:relative;width:100%;flex:1;min-height:340px;margin-top:8px}
+.stage > *{position:absolute}
+.car{left:50%;margin-left:calc(var(--cw) / -2);width:var(--cw);top:calc(var(--wl) - var(--cw)*.40 - 16px);z-index:2}
+.car-tilt{transform:perspective(1200px) rotateY(calc(var(--ry,0)*1deg)) rotateX(calc(var(--rx,0)*1deg));transition:transform .25s ease-out}
+.car-bob{animation:bob 6s ease-in-out infinite;transform-origin:50% 90%}
+.car img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(-.3deg)}}
+
+.reflect{left:50%;transform:translateX(-50%);width:var(--cw);top:var(--wl);height:calc(var(--cw)*.3);overflow:hidden;z-index:5;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 90%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 90%)}
+.reflect img{position:absolute;left:0;top:calc(var(--cw)*-.0926);width:100%;height:auto;transform:scaleY(-1);opacity:.4;filter:url(#ripple) blur(1.5px)}
+
+.wave{left:0;width:100%;overflow:hidden}
+.wave svg{display:block;width:200%;height:100%}
+.wave.a{top:calc(var(--wl) - 34px);height:70px;z-index:1;opacity:.9}
+.wave.a svg{fill:rgba(150,175,255,.26);animation:drift 14s linear infinite reverse}
+.wave.b{top:calc(var(--wl) - 20px);height:60px;z-index:4}
+.wave.b svg{fill:var(--water-top);animation:drift 9s linear infinite}
+@keyframes drift{to{transform:translateX(-50%)}}
+.water{left:0;right:0;top:calc(var(--wl) + 10px);bottom:0;z-index:4;background:linear-gradient(to bottom,var(--water-top) 0%,#123463 45%,#0a2a4a 100%)}
+.glint{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(210,222,255,.7),transparent);opacity:0;animation:glint 5s ease-in-out infinite}
+@keyframes glint{0%,100%{opacity:0;transform:scaleX(.4)}50%{opacity:.8;transform:scaleX(1)}}
+.ripple{left:50%;top:var(--wl);width:var(--cw);height:calc(var(--cw)*.1);border:1px solid rgba(190,205,255,.4);border-radius:50%;
+  transform:translate(-50%,-50%) scale(.7);opacity:0;z-index:5;animation:ripple 6s ease-out infinite;pointer-events:none}
+.ripple.r2{animation-delay:2s}.ripple.r3{animation-delay:4s}
+@keyframes ripple{0%{opacity:.7;transform:translate(-50%,-50%) scale(.7)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+
+/* ---------- Sections ---------- */
+.section{padding:clamp(88px,13vw,168px) 24px}
+.section.alt{background:var(--deep)}
+.wrap{max-width:980px;margin:0 auto}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(38px,6vw,72px);line-height:1.15;letter-spacing:-.015em;text-align:center;
+  background:linear-gradient(180deg,#f2f2f5 20%,var(--periwinkle) 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:620px;margin:22px auto 0;text-align:center;color:var(--muted);font-size:clamp(17px,2vw,21px)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 24px;margin-top:84px;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.4vw,64px);line-height:1;color:#fff}
+.stat b small{font-size:.4em;font-weight:500;color:var(--periwinkle);margin-left:4px}
+.stat span{display:block;margin-top:12px;font-size:14px;color:var(--muted);max-width:200px;margin-inline:auto}
+
+.specs{margin-top:96px;border-top:1px solid var(--line)}
+.specs div{display:grid;grid-template-columns:1fr 1.6fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.specs dt{color:var(--muted);font-size:15px}
+.specs dd{font-size:17px}
+.note{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+
+.points{margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.points li{list-style:none;padding:26px 0;border-top:1px solid var(--line)}
+.points h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.points p{color:var(--muted);font-size:16px}
+
+.verdict{max-width:760px;margin:48px auto 0;text-align:center;font-family:var(--serif);font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.3}
+.fit{max-width:760px;margin:72px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.fit h3{font-size:15px;font-weight:600;margin-bottom:8px;color:var(--periwinkle)}
+.fit p{color:#c3c8d6;font-size:16px}
+
+.price{text-align:center;margin-top:56px}
+.price b{font-family:var(--serif);font-size:clamp(40px,6vw,72px);font-weight:700;display:block;line-height:1.1}
+.price span{color:var(--muted);font-size:15px}
+.steps{max-width:640px;margin:64px auto 0;counter-reset:s}
+.steps li{list-style:none;counter-increment:s;display:grid;grid-template-columns:40px 1fr;padding:22px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font-family:var(--serif);font-size:24px;color:var(--periwinkle);line-height:1.2}
+.steps h3{font-size:18px;font-weight:600;margin-bottom:4px}
+.steps p{color:var(--muted);font-size:16px}
+.center{text-align:center;margin-top:48px}
+
+form{max-width:520px;margin:56px auto 0;display:grid;gap:14px}
+label{font-size:14px;color:var(--muted);display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:13px 14px;transition:border-color .2s,background .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--periwinkle);background:rgba(255,255,255,.08)}
+textarea{min-height:130px;resize:vertical}
+form button{justify-self:start;margin-top:8px;border:0;cursor:pointer;font:inherit;font-weight:500}
+.status{min-height:22px;font-size:14px;color:var(--periwinkle)}
+
+footer{padding:40px 24px 56px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .points,.fit{grid-template-columns:1fr;gap:0}
+  .fit{gap:28px}
+  .specs div{grid-template-columns:1fr;gap:4px}
+  .brand{display:none}
+  .nav ul{margin:0 auto;gap:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .car-bob,.wave svg,.ripple,.glint{animation:none}
+  .ripple{opacity:.25}
+  .car-tilt{transition:none}
+}
+
+/* dive + glass */
+#sea{position:fixed;inset:0;z-index:-2;background:#0a2a4a}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html{background:#0a2a4a}body{background:transparent}
+.section,.section.alt{background:transparent;padding:40px 16px}
+.section>.wrap,.card{background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.25)}
+.section>.wrap{max-width:1080px;border-radius:36px;padding:clamp(40px,7vw,80px) clamp(18px,4vw,48px)}
+.card{border-radius:24px;padding:24px}
+.card h3{font-size:18px;margin-bottom:6px}.card p{color:#b8cfdf;font-size:15px}
+.lead,.note,.stat span,.specs dt,.points p,.steps p,.price span,label{color:#b8cfdf}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:48px}
+.stats{gap:16px}.stats .card{padding:24px 12px}
+.points{gap:16px}.points li{border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:24px;background:rgba(255,255,255,.06)}
+.card svg{display:block;width:100%;max-width:200px;height:110px;margin:0 auto 12px}
+.spin{transform-origin:100px 55px;animation:spin 6s ease-in-out infinite}
+.hover{animation:hov 3s ease-in-out infinite}
+.blink{animation:blink 1.6s ease-in-out infinite}
+.flow{stroke-dasharray:6 8;animation:flow 1s linear infinite}
+@keyframes spin{60%,100%{transform:rotate(360deg)}}@keyframes hov{50%{transform:translateY(-6px)}}
+@keyframes blink{50%{opacity:.25}}@keyframes flow{to{stroke-dashoffset:-14}}
+.bar{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:16px 0 10px;font-size:13px}
+.bar i{font-style:normal;display:grid;place-items:center;background:rgba(255,255,255,.14);flex:1}
+.bar i:first-child{flex:0 0 22%;background:#7fdcff;color:#02263a;font-weight:600}
+.score{margin-top:14px;font-size:14px;display:flex;justify-content:space-between}
+.meter{height:6px;border-radius:3px;margin-top:6px;background:linear-gradient(90deg,#7fdcff var(--v),rgba(255,255,255,.16) 0)}
+.gauge{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:40;text-align:center;font-size:12px;color:#d5efff;pointer-events:none;opacity:0;transition:opacity .4s}
+.gauge div{width:3px;height:30vh;margin:0 auto 8px;border-radius:3px;background:linear-gradient(#7fdcff var(--p,0%),rgba(255,255,255,.2) 0)}
+@media (max-width:1180px){.gauge div{display:none}.gauge{top:auto;bottom:10px;transform:none;background:rgba(3,20,40,.75);padding:4px 10px;border-radius:20px}}
+@media (prefers-reduced-motion:reduce){.spin,.hover,.blink,.flow{animation:none}}
+
+.brand img{display:block;height:16px;width:auto;filter:brightness(0) invert(1)}
+h1{font-family:Michroma,var(--sans);font-weight:400;font-size:clamp(30px,7vw,92px);letter-spacing:0}
+@media (max-width:760px){.brand{display:block}.nav-inner{gap:14px;padding:0 14px}.brand img{height:11px}}
+.blueprint{margin-top:48px}.blueprint svg{width:100%;height:auto;display:block}
+.draw *{stroke-dasharray:1;stroke-dashoffset:1}.reveal.in .draw *{animation:draw 2.4s ease forwards}
+.dim{opacity:0;transition:opacity 1s 1.6s}.reveal.in .dim{opacity:1}@keyframes draw{to{stroke-dashoffset:0}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.stack{display:grid;gap:16px;align-content:start}
+.duo .card svg{max-width:340px;height:auto;margin:20px auto 0}
+.pulse circle{animation:blink 1.8s ease-in-out infinite}
+.rbar{display:flex;height:52px;border-radius:14px;overflow:hidden;margin:16px 0 12px;background:rgba(255,255,255,.1)}
+.rbar i{font-style:normal;display:grid;place-items:center;width:var(--w);font-size:13px;line-height:1.2;text-align:center;white-space:nowrap}
+.rbar i.ice{white-space:normal;padding:0 8px}.rbar .ev{background:#7fdcff;color:#02263a;font-weight:700;min-width:64px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}.mini b{display:block;font-size:28px}.mini span{font-size:14px;color:#b8cfdf}
+.tbl{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:16px}
+.tbl h3{padding:8px 0;border-bottom:2px solid #fff;margin:0}
+.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row span:first-child{color:#b8cfdf}.row span:last-child{text-align:right;font-weight:600}
+.cards.four,#pros .cards{grid-template-columns:repeat(4,1fr)}.cards.four{margin-top:16px}
+#pros .card{padding:16px}#pros .card svg{max-width:none;background:rgba(0,0,0,.2);border-radius:16px}
+#pros .points{grid-template-columns:repeat(3,1fr)}
+
+@media (max-width:1000px){.cards.four,#pros .cards,#pros .points{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.duo,.tbl,.cards.four,#pros .cards,#pros .points{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="sea" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas>
+<div class="gauge" id="gauge" aria-hidden="true"><div></div><b id="depth">0 m</b></div>
+
+<!-- water distortion for the reflection -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ripple" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.045" numOctaves="2" seed="3" result="n">
+      <animate attributeName="baseFrequency" dur="9s" values="0.004 0.045;0.007 0.06;0.004 0.045" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a class="brand" href="#image" aria-label="BYD, back to top"><img src="https://www.byd.com/material/byd-site/america-public/byd-logo.svg" alt="BYD" onerror="this.replaceWith('BYD')"></a>
+    <ul>
+      <li><a class="link" href="#image">Image</a></li>
+      <li><a class="link" href="#details">Details</a></li>
+      <li><a class="link" href="#pros">Pros</a></li>
+      <li><a class="link" href="#cons">Cons</a></li>
+      <li><a class="link" href="#review">Review</a></li>
+      <li><a class="link" href="#buy">Buy</a></li>
+      <li><a class="link" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="image">
+  <div class="hero-copy">
+    <h1>Yangwang U8</h1>
+    <p class="tagline">1,180 horsepower. And it floats.</p>
+    <div class="cta">
+      <a class="btn" href="#buy">How to buy</a>
+      <a class="textlink" href="#details">See the details</a>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="reflect" aria-hidden="true"><img src="Car1.png" alt=""></div>
+    <div class="car car-tilt" id="car">
+      <div class="car-bob"><img src="Car1.png" alt="BYD Yangwang U8 in light blue-grey, front three-quarter view" width="950" height="468"></div>
+    </div>
+    <div class="wave a" aria-hidden="true">
+      <svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0,40 C150,10 450,70 600,40 C750,10 1050,70 1200,40 C1350,10 1650,70 1800,40 C1950,10 2250,70 2400,40 L2400,120 L0,120 Z"/></svg>
+    </div>
+    <div class="wave b" aria-hidden="true">
+      <svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0,40 C150,70 450,10 600,40 C750,70 1050,10 1200,40 C1350,70 1650,10 1800,40 C1950,70 2250,10 2400,40 L2400,120 L0,120 Z"/></svg>
+    </div>
+    <div class="water" aria-hidden="true">
+      <span class="glint" style="left:12%;top:18%;width:90px;animation-delay:.4s"></span>
+      <span class="glint" style="left:28%;top:42%;width:140px;animation-delay:2.1s"></span>
+      <span class="glint" style="left:64%;top:26%;width:110px;animation-delay:1.2s"></span>
+      <span class="glint" style="left:78%;top:55%;width:80px;animation-delay:3.3s"></span>
+      <span class="glint" style="left:46%;top:70%;width:120px;animation-delay:4s"></span>
+    </div>
+    <i class="ripple" aria-hidden="true"></i><i class="ripple r2" aria-hidden="true"></i><i class="ripple r3" aria-hidden="true"></i>
+  </div>
+</header>
+
+<main>
+<section class="section" id="details">
+<div class="wrap">
+<h2>Details</h2>
+<p class="lead">Size, power flow and range of the Yangwang U8.</p>
+<div class="blueprint reveal"><svg viewBox="30 0 950 385" role="img" aria-label="Side view drawing of the U8: length 5,319 mm, wheelbase 3,050 mm, height 1,930 mm">
+      <line x1="30" y1="300" x2="980" y2="300" stroke="rgba(255,255,255,.25)"/>
+      <g class="draw" fill="rgba(127,220,255,.07)" stroke="#7fdcff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path pathLength="1" d="M106,240 L886,240 L898,222 L898,158 L886,141 L664,129 L598,27 L121,27 L115,129 L106,129 L100,150 L100,222 Z"/>
+        <path pathLength="1" fill="none" d="M655,132 L596,38 L127,38 L121,132 Z M439,38 V132 M221,38 V132 M600,150 H690 M320,160 H350 M130,160 H160"/>
+        <circle pathLength="1" cx="739" cy="230" r="70" fill="rgba(0,0,0,.35)"/><circle pathLength="1" cx="739" cy="230" r="38"/>
+        <circle pathLength="1" cx="282" cy="230" r="70" fill="rgba(0,0,0,.35)"/><circle pathLength="1" cx="282" cy="230" r="38"/>
+        <circle pathLength="1" cx="82" cy="180" r="44" fill="none"/>
+      </g>
+      <g class="dim" stroke="#a9c8d8" fill="#a9c8d8" font-size="15" text-anchor="middle">
+        <path d="M100,350 V370 M898,350 V370 M100,360 H898" fill="none"/><text x="499" y="353" stroke="none">Length 5,319 mm</text>
+        <path d="M282,314 V332 M739,314 V332 M282,323 H739" fill="none"/><text x="510" y="316" stroke="none">Wheelbase 3,050 mm</text>
+        <path d="M930,12 H960 M930,300 H960 M945,12 V300" fill="none"/><text transform="translate(965,160) rotate(90)" stroke="none">Height 1,930 mm</text>
+      </g></svg></div>
+    <div class="duo">
+      <div class="card reveal"><h3>e4 platform</h3><p>A 220 kW motor drives each wheel. The engine only charges the battery.</p>
+        <svg viewBox="0 0 360 520" role="img" aria-label="Top view diagram: engine, battery and four wheel motors">
+          <rect x="110" y="30" width="140" height="460" rx="42" fill="rgba(255,255,255,.05)" stroke="#7fdcff" stroke-width="2"/>
+          <g fill="#0b1a2a" stroke="#cfe9f5" stroke-width="2"><rect x="78" y="95" width="28" height="74" rx="8"/><rect x="254" y="95" width="28" height="74" rx="8"/><rect x="78" y="351" width="28" height="74" rx="8"/><rect x="254" y="351" width="28" height="74" rx="8"/></g>
+          <g class="flow" fill="none" stroke="#7fdcff" stroke-width="2.5" stroke-dasharray="6 8"><path d="M180,130 V170"/><path d="M135,265 H92 M92,132 V388"/><path d="M225,265 H268 M268,132 V388"/></g>
+          <g fill="#7fdcff" class="pulse"><circle cx="92" cy="132" r="9"/><circle cx="268" cy="132" r="9"/><circle cx="92" cy="388" r="9"/><circle cx="268" cy="388" r="9"/></g>
+          <rect x="140" y="64" width="80" height="66" rx="12" fill="rgba(255,255,255,.08)" stroke="#a9c8d8" stroke-dasharray="5 4"/>
+          <rect x="135" y="170" width="90" height="190" rx="16" fill="rgba(127,220,255,.16)" stroke="#7fdcff" stroke-width="2"/>
+          <g fill="#f5f5f7" font-size="14" text-anchor="middle"><text x="180" y="93">2.0 L turbo</text><text x="180" y="113" fill="#a9c8d8" font-size="12">generator</text><text x="180" y="262">49.05 kWh</text><text x="180" y="282" fill="#a9c8d8" font-size="12">battery</text>
+          <text x="66" y="136" text-anchor="end">220 kW</text><text x="294" y="136" text-anchor="start">220 kW</text><text x="66" y="392" text-anchor="end">220 kW</text><text x="294" y="392" text-anchor="start">220 kW</text></g>
+        </svg></div>
+      <div class="stack">
+        <div class="card reveal"><h3>Range</h3><div class="rbar"><i class="ev" style="--w:18%">180 km</i><i class="ice" style="--w:82%">+ 820 km from the range extender</i></div><p>1,000 km combined (CLTC) with a full battery and a 75 L fuel tank.</p></div>
+        <div class="card reveal"><h3>Output</h3><div class="mini"><div><b>880 kW</b><span>about 1,180 hp</span></div><div><b>1,280 Nm</b><span>peak torque</span></div><div><b>3.6 s</b><span>0 to 100 km/h</span></div><div><b>200 km/h</b><span>top speed</span></div></div></div>
+      </div>
+    </div>
+    <div class="tbl card">
+      <div>
+        <h3>Powertrain</h3>
+        <div class="row"><span>Type</span><span>Range-extended plug-in hybrid</span></div>
+        <div class="row"><span>Motors</span><span>4 x 220 kW, one per wheel</span></div>
+        <div class="row"><span>Power and torque</span><span>880 kW, 1,280 Nm</span></div>
+        <div class="row"><span>Range extender</span><span>2.0 L turbo, generator only</span></div>
+        <div class="row"><span>Battery</span><span>49.05 kWh LFP, in the chassis</span></div>
+        <div class="row"><span>Fuel tank</span><span>75 L</span></div>
+      </div>
+      <div>
+        <h3>Body and chassis</h3>
+        <div class="row"><span>Platform</span><span>BYD e4</span></div>
+        <div class="row"><span>Suspension</span><span>DiSus-P hydraulic</span></div>
+        <div class="row"><span>Length / wheelbase</span><span>5,319 mm / 3,050 mm</span></div>
+        <div class="row"><span>Weight</span><span>about 3,590 kg</span></div>
+        <div class="row"><span>Wading depth</span><span>1.0 to 1.4 m</span></div>
+        <div class="row"><span>Special modes</span><span>Tank turn, emergency float</span></div>
+      </div>
+    </div>
+    <div class="cards four">
+<div class="card"><h3>DiSus-P body control</h3><p>Intelligent hydraulic suspension that reduces rollover risk and body movement. It can raise or lower the U8 by up to 150 mm.</p></div>
+<div class="card"><h3>Cabin</h3><p>12.8-inch curved OLED centre screen, two 23.6-inch screens, Nappa leather, Sapele wood and a 22-speaker Dynaudio system.</p></div>
+<div class="card"><h3>Smart hardware</h3><p>NVIDIA DRIVE Orin computer rated at up to 508 TOPS.</p></div>
+<div class="card"><h3>Power for outdoors</h3><p>6 kW vehicle-to-load can run devices and high-power equipment for up to 25 hours.</p></div>
+</div>
+<p class="note">Main source: <a href="https://www.byd.com/us/news-list/BYD-Launched-the-U8-Premium-Edition-Under-Its-High-End-Sub-Brand-Yangwang" target="_blank" rel="noopener">BYD’s official U8 Premium Edition launch release</a> (20 September 2023). Dimensions, weight, wading and suspension travel come from motoring media. Specs vary by model year and market.</p>
+</div>
+</section>
+
+<section class="section alt" id="pros">
+  <div class="wrap">
+    <h2>Pros</h2>
+    <p class="lead">What the U8 does that almost nothing else can.</p>
+    <div class="cards">
+<div class="card"><svg viewBox="0 0 200 110" aria-hidden="true"><g class="hover"><path d="M40,62 v-14 l14,-3 14,-22 h58 l12,22 22,4 v13 z" fill="#8fa9b4" stroke="#fff" stroke-width="2"/><g fill="#0a0f14" stroke="#fff" stroke-width="2"><circle cx="62" cy="63" r="10"/><circle cx="136" cy="63" r="10"/></g></g><path d="M0,82 q25,-8 50,0 t50,0 t50,0 t50,0 V110 H0Z" fill="#1f8cc8" opacity=".75"/></svg><h3>Emergency flotation</h3><p>BYD says the U8 can stay afloat for up to 30 minutes in flash floods or water obstacles. It is for emergencies, not for cruising.</p></div>
+<div class="card"><svg viewBox="0 0 200 110" aria-hidden="true"><g class="spin"><g fill="#0a0f14" stroke="#fff"><rect x="72" y="22" width="11" height="22" rx="3"/><rect x="117" y="22" width="11" height="22" rx="3"/><rect x="72" y="68" width="11" height="22" rx="3"/><rect x="117" y="68" width="11" height="22" rx="3"/></g><rect x="80" y="10" width="40" height="90" rx="13" fill="#8fa9b4" stroke="#fff"/><rect x="87" y="32" width="26" height="14" rx="3" fill="#14202c"/></g></svg><h3>All-terrain tank turn</h3><p>Four motors controlled independently let the wheels on each side turn in opposite directions.</p></div>
+<div class="card"><svg viewBox="0 0 200 110" aria-hidden="true"><g fill="#0a0f14" stroke="#fff"><rect x="72" y="22" width="11" height="22" rx="3"/><rect x="117" y="22" width="11" height="22" rx="3"/><rect x="72" y="68" width="11" height="22" rx="3"/><rect x="117" y="68" width="11" height="22" rx="3"/></g><rect x="80" y="10" width="40" height="90" rx="13" fill="#8fa9b4" stroke="#fff"/><rect x="87" y="32" width="26" height="14" rx="3" fill="#14202c"/><circle class="blink" cx="77" cy="33" r="14" fill="#ff453a" opacity=".7"/></svg><h3>Tire blowout stability</h3><p>Torque vectoring on each wheel helps keep the car stable if a tire bursts.</p></div>
+<div class="card"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M40,62 v-14 l14,-3 14,-22 h58 l12,22 22,4 v13 z" fill="#8fa9b4" stroke="#fff" stroke-width="2"/><g fill="#0a0f14" stroke="#fff" stroke-width="2"><circle cx="62" cy="63" r="10"/><circle cx="136" cy="63" r="10"/></g><rect y="56" width="200" height="54" fill="#1f8cc8" opacity=".5"/></svg><h3>Wading</h3><p>The Premium Edition is rated to wade 1.0 m. Deeper than its limit, the float mode takes over.</p></div>
+</div>
+    <ul class="points">
+      <li><h3>It floats</h3><p>The sealed body keeps it afloat for up to 30 minutes, and it can move and tank-turn on the water by driving its wheels.</p></li>
+      <li><h3>Supercar acceleration</h3><p>Four motors deliver 1,180 hp and 0–100 km/h in 3.6 seconds, despite the weight.</p></li>
+      <li><h3>No range anxiety</h3><p>A petrol range extender backs up the battery, so long trips don’t depend on finding a charger.</p></li>
+      <li><h3>Fast charging</h3><p>30–80% in about 18 minutes at up to 110 kW.</p></li>
+      <li><h3>Off-road ready</h3><p>205 mm of ground clearance and independent control of every wheel.</p></li>
+      <li><h3>A power station</h3><p>6 kW output runs tools, appliances or a campsite.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="cons">
+  <div class="wrap">
+    <h2>Cons</h2>
+    <p class="lead">Know these before you fall for the water.</p>
+    <ul class="points">
+      <li><h3>Huge and heavy</h3><p>It is 5.3 metres long and weighs about 3.6 tonnes. City parking will be a negotiation.</p></li>
+      <li><h3>Expensive</h3><p>It launched at roughly US$150,000 in China, and it costs more to import.</p></li>
+      <li><h3>Floating is for emergencies</h3><p>BYD says flotation mode is meant for floods, and the car needs a service inspection afterwards.</p></li>
+      <li><h3>Modest electric range</h3><p>About 124 km on the WLTC cycle and 180 km on the more generous CLTC cycle (2023 model).</p></li>
+      <li><h3>Hard to find outside China</h3><p>It is sold mainly in China, so availability and service elsewhere vary.</p></li>
+      <li><h3>Thirsty on petrol</h3><p>With the battery empty, the range extender uses fuel like any large SUV.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section alt" id="review">
+  <div class="wrap">
+    <h2>Review</h2>
+    <p class="verdict">Impractical in the best way. It is the one SUV that can cross a trail, a motorway and a flood, and it is happy to do all three before lunch.</p>
+    <div class="card" style="max-width:760px;margin:40px auto 0"><h3>Scorecard: 8.2/10</h3><p>Our own rating, not an official one.</p><div class="score"><span>Performance</span><b>10/10</b></div><div class="meter" style="--v:100%"></div><div class="score"><span>Off-road capability</span><b>10/10</b></div><div class="meter" style="--v:100%"></div><div class="score"><span>Interior and technology</span><b>9/10</b></div><div class="meter" style="--v:90%"></div><div class="score"><span>Efficiency</span><b>6/10</b></div><div class="meter" style="--v:60%"></div><div class="score"><span>Value for money</span><b>6/10</b></div><div class="meter" style="--v:60%"></div></div>
+    <div class="fit">
+      <div class="card"><h3>Buy it if</h3><p>You want one vehicle for the city, the mountains and the monsoon, and you have the space and budget for something this large.</p></div>
+      <div class="card"><h3>Skip it if</h3><p>You need something small, cheap to run, or easy to get serviced where you live.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="buy">
+  <div class="wrap">
+    <h2>How to buy</h2>
+    <div class="price">
+      <b>From ¥1,008,000</b>
+      <span>2026 model, China list price. About US$149,000.</span>
+    </div>
+    <ol class="steps">
+      <li><div><h3>Check your market</h3><p>Ask your local BYD dealer whether the Yangwang U8 is sold or can be imported where you live.</p></div></li>
+      <li><div><h3>Confirm the model year</h3><p>Specs, battery range and price change between years. Ask for the current sheet.</p></div></li>
+      <li><div><h3>Ask about flotation service</h3><p>Find out where the car can be inspected after using emergency flotation mode.</p></div></li>
+    </ol>
+    <p class="center"><a class="btn" href="https://www.byd.com" target="_blank" rel="noopener">Visit BYD</a></p>
+  </div>
+</section>
+
+<section class="section alt" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="lead">Questions about the U8? Send a message and we’ll reply by email.</p>
+    <form id="contact-form" class="card">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Message<textarea name="message" required></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>Product image: BYD Yangwang U8. This is an independent fan page, not an official BYD site.</footer>
+
+<script>
+// Highlight the nav link of the section in view
+const links=[...document.querySelectorAll('a.link')];
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){
+    links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id));
+  }});
+},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('header[id],section[id]').forEach(s=>io.observe(s));
+
+// Gentle 3D tilt of the car that follows the pointer
+const hero=document.getElementById('image'), car=document.getElementById('car');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  hero.addEventListener('pointermove',e=>{
+    const r=hero.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    car.style.setProperty('--ry',(x*10).toFixed(2));
+    car.style.setProperty('--rx',(-y*4).toFixed(2));
+  });
+  hero.addEventListener('pointerleave',()=>{car.style.setProperty('--ry',0);car.style.setProperty('--rx',0);});
+}
+
+// Contact form opens the visitor's email app
+const EMAIL='your-email@example.com'; // TODO: replace with your real email address
+document.getElementById('contact-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const body=`${f.get('message')}\n\n— ${f.get('name')} (${f.get('email')})`;
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Question about the Yangwang U8')}&body=${encodeURIComponent(body)}`;
+  document.getElementById('status').textContent='Opening your email app…';
+});
+</script>
+<script>
+// Stand-in drawing if Car1.png is missing
+const fallback="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22950%22%20height%3D%22468%22%20viewBox%3D%220%200%20950%20468%22%3E%3Cg%20transform%3D%22translate%2813%2046%29%20scale%282.2%29%22%3E%3Cpath%20d%3D%22M10%2C118V92l6-12%2010-2%2038-6%2032-58h208l32%2058%2062%208%2012%2014%202%2024z%22%20fill%3D%22%238fa9b4%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M104%2C26h194l24%2C40H98z%22%20fill%3D%22%2314202c%22/%3E%3Cg%20fill%3D%22%230a0f14%22%20stroke%3D%22%23e8eef2%22%20stroke-width%3D%223%22%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%22122%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22324%22%20cy%3D%22122%22%20r%3D%2230%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E";
+document.querySelectorAll('img[src="Car1.png"]').forEach(i=>{const f=()=>{i.onerror=null;i.src=fallback};i.onerror=f;if(i.complete&&!i.naturalWidth)f();});
+
+// Dive: the page gets deeper as you scroll; bubbles and fish appear
+const cv=document.getElementById('fx'),cx=cv.getContext('2d'),sea=document.getElementById('sea'),gauge=document.getElementById('gauge'),dt=document.getElementById('depth');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,p=0;
+const R=Math.random;
+const bubbles=Array.from({length:60},()=>({x:R(),y:R(),r:2+R()*6,v:.0006+R()*.0016}));
+const fish=Array.from({length:7},(_,i)=>({x:R(),y:.1+R()*.8,s:7+R()*9,v:(i%2?1:-1)*(.0004+R()*.0006)}));
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw();}
+function draw(){
+  cx.clearRect(0,0,W,H);
+  cx.strokeStyle='rgba(200,240,255,.45)';
+  bubbles.forEach(b=>{cx.beginPath();cx.arc(b.x*W+Math.sin(b.y*30)*6,b.y*H,b.r,0,7);cx.stroke();});
+  cx.fillStyle='rgba(127,200,230,.35)';
+  fish.forEach(f=>{const x=f.x*(W+100)-50,y=f.y*H,d=Math.sign(f.v),z=f.s;cx.beginPath();cx.ellipse(x,y,z*1.6,z*.6,0,0,7);cx.moveTo(x-d*z*1.4,y);cx.lineTo(x-d*z*2.5,y-z*.7);cx.lineTo(x-d*z*2.5,y+z*.7);cx.fill();});
+}
+function dive(){
+  const max=document.documentElement.scrollHeight-innerHeight;p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+  const m=(a,b)=>Math.round(a+(b-a)*p);
+  sea.style.background=`rgb(${m(10,1)},${m(42,8)},${m(74,18)})`;
+  gauge.style.setProperty('--p',p*100+'%');gauge.style.opacity=scrollY>innerHeight*.4?1:0;
+  dt.textContent=Math.round(p*30)+' m';
+}
+addEventListener('resize',()=>{size();dive();});addEventListener('scroll',dive,{passive:true});
+size();dive();
+if(!still)(function loop(){
+  bubbles.forEach(b=>{b.y-=b.v;if(b.y<-.05){b.y=1.05;b.x=R();}});
+  fish.forEach(f=>{f.x=(f.x+f.v+1)%1;});
+  draw();requestAnimationFrame(loop);
+})();
+</script>
+<script>
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(e=>rv.observe(e));
+</script>
+</body>
+</html>
